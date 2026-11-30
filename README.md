@@ -205,14 +205,15 @@ has already indexed it, they can hand you the result so you do not
 have to pay the cost again.
 
 ```text
-# Sender. From inside the indexed project:
-cd ~/example-project
-crh export -o ./example-project.crh.tar.zst
+# Sender. Export from an indexed checkout and share the resulting file:
+cd ~/projects/example-project
+crh export
 
-# Receiver. After apt install hydra-rag-hooks, cd into their checkout:
-cd ~/example-project
-crh import ~/Downloads/example-project.crh.tar.zst
-# After importing, use `rag <question>` to use it.
+# Receiver. After installing hydra-rag-hooks, use the exact filename
+# of the bundle you received:
+cd ~/projects/example-project
+bundle_filename='replace-with-the-received-filename'
+crh import ~/Downloads/"$bundle_filename"
 ```
 
 The receiver's **current working directory** is the destination, not

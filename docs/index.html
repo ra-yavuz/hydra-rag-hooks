@@ -100,7 +100,7 @@
   "description": "A UserPromptSubmit hook for Anthropic's Claude Code that does keyword-triggered local retrieval-augmented generation. apt install wires the hook into Claude Code for every user on the machine. Type 'rag: <question>' inside any project folder; the hook auto-indexes that folder on first use, then retrieves the top-K relevant chunks from a per-folder LanceDB index and prepends them to the prompt as a context block before Claude sees it. Local-first, deterministic, zero token overhead on prompts that do not start with the trigger.",
   "url": "https://ra-yavuz.github.io/hydra-rag-hooks/",
   "downloadUrl": "https://github.com/ra-yavuz/hydra-rag-hooks/releases",
-  "softwareVersion": "0.1.0",
+  "softwareVersion": "0.1.3",
   "license": "https://opensource.org/licenses/MIT",
   "author": { "@type": "Person", "name": "Ramazan Yavuz", "url": "https://ra-yavuz.github.io/" },
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -171,7 +171,7 @@
 
 <picture><source srcset="logo.webp" type="image/webp"><img class="brand" src="logo.png" alt="hydra-rag-hooks logo: angle brackets framing a hook that catches a chunk of text"></picture>
 
-<h1>hydra-rag-hooks <span class="pill new">v0.1.0</span></h1>
+<h1>hydra-rag-hooks <span class="pill new">v0.1.3</span></h1>
 <p class="tag">apt install. Type <code>rag &lt;q&gt;</code> in Claude Code OR Codex CLI. Done.</p>
 <p class="subtag">A <code>UserPromptSubmit</code> hook package for both Anthropic's <a href="https://docs.claude.com/en/docs/claude-code/overview">Claude Code</a> and OpenAI's <a href="https://developers.openai.com/codex">Codex CLI</a>. <code>apt install hydra-rag-hooks</code> wires it into Claude Code for every user on the machine; one <code>codex plugin add</code> per user enables it for Codex. The first <code>rag</code> inside any project folder fork-detaches a background indexer; the next <code>rag &lt;q&gt;</code> retrieves the top relevant chunks from a per-folder <a href="https://lancedb.com">LanceDB</a> index and prepends them to the prompt before the model sees it. Both CLIs share the same <code>.hydra-index/</code> store, the same toggles, and the same MCP server. Local-first, deterministic, zero token overhead on prompts that do not start with the trigger.</p>
 
@@ -423,17 +423,18 @@ crh import &lt;bundle&gt; [path]       # install a bundle from a colleague</code
 
 <p>Indexing a large monorepo can take minutes to hours. If a colleague has already indexed it, they can hand you the result so you do not have to pay the cost again. The bundle holds embeddings, chunked text, and the file manifest; no source code (the trust boundary is still the source repo).</p>
 
-<pre><code># Sender. From inside the indexed project:
-cd ~/example-project
-crh export -o ./example-project.crh.tar.zst
+<pre><code># Sender. Export from an indexed checkout and share the resulting file:
+cd ~/projects/example-project
+crh export
 
-# Or pick where the file lands:
+# Or pass an existing directory to choose where the bundle is written:
 crh export --output ~/share/
 
-# Receiver. apt install hydra-rag-hooks, cd into their checkout, run import:
-cd ~/example-project
-crh import ~/Downloads/example-project.crh.tar.zst
-# After importing, use `rag &lt;question&gt;` to use it.</code></pre>
+# Receiver. After installing hydra-rag-hooks, use the exact filename
+# of the bundle you received:
+cd ~/projects/example-project
+bundle_filename='replace-with-the-received-filename'
+crh import ~/Downloads/"$bundle_filename"</code></pre>
 
 <p>The receiver's <strong>current working directory</strong> is the destination, not anything baked into the bundle (the bundle records the sender's project name for display only). The receiver's checkout can be at a different path, or even renamed; pass an explicit second argument to override. The next <code>rag &lt;q&gt;</code> retrieves from the borrowed index immediately. Embedder compatibility is preserved per-index via <code>meta.yaml</code>: a bundle built with a different embedder than the receiver's local default still works (the retrieval path picks the right embedder per-index), and <code>crh import</code> prints a one-line heads-up when that happens.</p>
 

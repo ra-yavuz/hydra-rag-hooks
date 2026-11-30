@@ -1,3 +1,9 @@
+hydra-rag-hooks (0.1.3-1) unstable; urgency=low
+
+  * Use a generic project in the index-sharing documentation.
+
+ -- Ramazan Yavuz <yavuzramazan1994@gmail.com>  Mon, 30 Nov 2026 20:52:50 +0300
+
 hydra-rag-hooks (0.1.2-1) unstable; urgency=high
 
   * Critical fix: add Conflicts: claude-rag-hook (<< 0.7.0) so the
